@@ -1,0 +1,15 @@
+name: Tests
+on: [push, pull_request]
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install runtime dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-venv python3-serial python3-pymysql python3-cryptography
+          python3 -m venv --system-site-packages .venv
+          .venv/bin/pip install -r etc/scp-pip-req.txt
+      - name: Test failure handling and control
+        run: .venv/bin/python -m unittest discover -s tests -v
