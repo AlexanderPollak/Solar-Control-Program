@@ -158,10 +158,11 @@ class Monitor:
             except (CommunicationError, OSError) as exc:
                 errors.append(f'{name}: {exc}')
         if self.settings.display and 'bms' in payload:
-            LOG.info('Battery SoC=%s%%; average=%d%%; control=%s; Load Shave=%s',
+            LOG.info('Battery SoC=%s%%; average=%d%%; control=%s; inverter=%s; Load Shave=%s',
                      '/'.join(str(b[0]) for b in payload['bms']),
                      round(sum(b[0] for b in payload['bms']) / self.settings.modules),
-                     self.policy.mode, payload.get('xw', [None] * 22)[21])
+                     self.policy.mode, payload.get('xw', ['Unavailable'] * 22)[17],
+                     payload.get('xw', ['Unavailable'] * 22)[21])
         if self.settings.csv_log and 'bms' in payload:
             try:
                 log_BMS(self.settings.csv_dir, timestamp, payload['bms'])
